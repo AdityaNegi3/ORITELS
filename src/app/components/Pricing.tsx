@@ -65,7 +65,7 @@ const plans = [
   },
   {
     name: "Enterprise",
-    monthlyPrice: null,
+    monthlyPrice: 49999,
     wasPrice: null,
     popular: false,
     badge: null as string | null,
@@ -581,9 +581,17 @@ export function Pricing() {
                 <div className="mb-6 pb-6 border-b border-current/10">
                   {isEnterprise ? (
                     <>
-                      <div className="text-sm text-neutral-500 mb-1">Tailored pricing</div>
+                      <div className="text-sm text-neutral-500 mb-1">Starting at</div>
                       <div className="flex items-baseline gap-1 mb-1">
-                        <span className="text-3xl font-semibold">Custom</span>
+                        <span className="text-3xl font-semibold">
+                          <NumberFlow
+                            key={`${pricingLocale.currency}-${plan.name}`}
+                            value={getLocalizedPrice(plan.price ?? 0)}
+                            format={priceFormat}
+                            className="text-3xl font-semibold"
+                          />
+                        </span>
+                        <span className="text-sm text-neutral-500">{plan.perLabel}</span>
                       </div>
                     </>
                   ) : (
@@ -591,7 +599,7 @@ export function Pricing() {
                       <div className="flex items-baseline gap-1 mb-1">
                         <span className="text-3xl font-semibold">
                           <NumberFlow
-                            key={`${pricingLocale.currency}-${period}-${plan.name}`}
+                            key={`${pricingLocale.currency}-${plan.name}`}
                             value={getLocalizedPrice(plan.price ?? 0)}
                             format={priceFormat}
                             className="text-3xl font-semibold"
@@ -634,17 +642,15 @@ export function Pricing() {
                 </ul>
 
                 {/* CTA */}
-                <a
-                  href="mailto:support@oritels.com?subject=Sales%20inquiry"
+                <button
+                  disabled
                   className={cn(
-                    "w-full rounded-xl py-3 text-center text-sm font-semibold transition-all duration-200",
-                    isPro
-                      ? "bg-white text-neutral-900 hover:bg-neutral-100"
-                      : "bg-neutral-950 text-white hover:bg-neutral-800",
+                    "w-full rounded-xl py-3 text-sm font-semibold cursor-not-allowed opacity-50 transition-all duration-200",
+                    isPro ? "bg-white text-neutral-900" : "bg-neutral-950 text-white",
                   )}
                 >
-                  Contact sales
-                </a>
+                  Coming Soon
+                </button>
               </div>
             );
           })}
