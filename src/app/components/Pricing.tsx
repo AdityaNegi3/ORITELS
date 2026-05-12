@@ -414,7 +414,8 @@ function useGeoPricing() {
     async function loadGeoPricing() {
       try {
         const detectedCountry = await detectCountry();
-        const currency = await getCountryCurrency(detectedCountry.countryCode);
+        const isIndia = detectedCountry.countryCode === "IN";
+        const currency = isIndia ? "INR" : "USD";
         const rateFromInr = await getRateFromInr(currency);
 
         if (!isMounted) return;
