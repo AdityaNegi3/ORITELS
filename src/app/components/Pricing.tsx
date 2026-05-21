@@ -636,7 +636,7 @@ export function Pricing() {
 
                 {/* CTA */}
                 <a
-                  href="mailto:support@oritels.com?subject=Contact%20Sales%20-%20ORITELS"
+                  href="mailto:admin@oritels.com?subject=Contact%20Sales%20-%20ORITELS"
                   className={cn(
                     "w-full rounded-xl py-3 text-sm font-semibold transition-all duration-200 text-center",
                     isPro
